@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Okuma odam</title>
+<meta name="claude:search" content="Okuma ve odaklanma uygulaması: resimli bir odada kitap okuyan öğrenci kız. Roman, patoloji ya da ders, Kuran ve meal okumaları sayaçla veya elle kaydedilir; okudukça kitaplık, mikroskop, teleskop, seccade, rahle ve kandil gelişir. Zikir kavanozları dokundukça dolar. Günlük hedef, çiçekli okuma takvimi, alıntı panosu, fikir defteri ve mevsimler vardır. İlk açılışta kısa bir "Neden yaptık?" yazısı karşılar. Pomodoro, okuma takibi, reading tracker, focus timer.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2b4f63">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Mali:wght@600;700&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="back"></div>
+<main id="app">
+ <div id="scene"><div id="cam">
+  <div id="win"><img id="view" alt=""><img id="c0" class="cl" alt=""><img id="c1" class="cl" alt=""><svg id="birds" viewBox="0 0 60 20"><path d="M2 10q5-6 9 0 5-6 9 0M30 5q4-5 7 0 4-5 7 0M40 15q3-4 5 0 3-4 5 0" fill="none" stroke="#3b4a5c" stroke-width="1.4" stroke-linecap="round"/></svg><div id="fall"></div><div id="rain"></div></div>
+  <svg id="sky" class="ly" viewBox="0 -140 400 900"></svg>
+  <img class="ly" src="img/room.webp" alt="">
+  <svg id="objs" class="ly" viewBox="0 -140 400 900"></svg>
+  <svg id="beam" class="ly" viewBox="0 -140 400 900"><defs><linearGradient id="bm" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#fff3c4" stop-opacity=".55"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></linearGradient></defs><path d="M112 376H292L356 610H140Z" fill="url(#bm)"/></svg>
+  <svg id="girl" class="ly" viewBox="0 -140 400 900" role="img" aria-label="Kitap okuyan öğrenci"></svg>
+  <div id="dark" class="ly"></div>
+  <div id="motes" class="ly"></div>
+  <button id="hitgirl" aria-label="Öğrenciyle konuş"></button>
+ </div></div>
+ <div id="bub" role="status"></div>
+ <header id="top"><button id="lvl" aria-label="Seviye"></button><span></span><button class="ic" id="bNote" aria-label="Defterim"></button><button class="ic" id="bSet" aria-label="Ayarlar"></button></header>
+ <section id="dock"></section>
+ <section id="focus" hidden></section>
+ <section id="zik" hidden></section>
+ <div id="veil" hidden></div>
+ <section id="sheet" role="dialog" aria-modal="true" hidden tabindex="-1"></section>
+ <section id="ob" hidden></section>
+ <div id="toast" role="status"></div>
+ <div id="fx"></div>
+</main>
+<script src="scene.js"></script>
+<script src="app.js"></script>
+</body></html>
