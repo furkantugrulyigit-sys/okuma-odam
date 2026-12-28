@@ -244,3 +244,9 @@ addEventListener('resize',()=>{size();if(!$('zik').hidden)lay()});document.addEv
 app.addEventListener('scroll',()=>{app.scrollTop=app.scrollLeft=0});size();render();connect();if(!S.ready)onboard();else if(S.ses)focus();else setTimeout(()=>say(sp?sp.t:todayPages()?'Yine geldin, ne güzel!':`Merhaba! Bugün ne okuyalım?`),900);
 if(S.ready&&!S.ses&&(S.ver!=VER||!S.man))setTimeout(()=>{if(!$('sheet').hidden||app.classList.contains('busy'))return;const n=S.ver!=VER&&S.ver;S.ver=VER;save();S.man?news():manSheet(n?news:null)},1200)
 }
+{
+// sayaç: yalnızca "+1" gönderir. Kimlik, çerez, kayıt ya da cihaz bilgisi yollanmaz; cihazda sadece son sayılan gün tutulur.
+const say=ilk=>{if(!location.hostname.endsWith('.github.io')||navigator.webdriver)return;const g=new Date(Date.now()+108e5).toISOString().slice(0,10),yolla=k=>fetch(`https://abacus.jasoncameron.dev/hit/okuma-odam-web/${k}-${g}`,{mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'}).catch(()=>{});
+ let yeni=true;try{yeni=localStorage.getItem('okuma-sayac')!==g;localStorage.setItem('okuma-sayac',g)}catch{}if(ilk||yeni)yolla('giris');if(yeni)yolla('cihaz')};
+say(true);document.addEventListener('visibilitychange',()=>{if(!document.hidden)say(false)});
+}
